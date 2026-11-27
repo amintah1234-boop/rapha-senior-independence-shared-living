@@ -128,11 +128,10 @@
 }
 
 .meal-offerings li::before {
-  background: #7a4c87;
-  border-radius: 50%;
-  content: "";
-  flex: 0 0 10px;
-  height: 10px;
+  content: "•";
+  flex: 0 0 auto;
+  font-size: 26px;
+  line-height: 1;
 }
 
 .meals-note {

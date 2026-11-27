@@ -2,12 +2,32 @@
   font-family: "Atkinson Hyperlegible", Arial, sans-serif;
 }
 
+@keyframes about-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .about-hero {
   background:
     radial-gradient(ellipse at 2% 94%, rgba(216, 197, 231, 0.58), transparent 34%),
     var(--blue-pale);
   padding: 72px 10% 78px;
   text-align: center;
+}
+
+.about-hero h1,
+.about-hero-lead {
+  animation: about-rise 650ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.about-hero-lead {
+  animation-delay: 100ms;
 }
 
 .about-hero .eyebrow {
@@ -49,6 +69,34 @@
   padding: 85px 7%;
 }
 
+.about-story,
+.gallery-about,
+.about-pillars,
+.about-values,
+.about-invitation {
+  animation: about-rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.about-story {
+  animation-delay: 120ms;
+}
+
+.gallery-about {
+  animation-delay: 180ms;
+}
+
+.about-pillars {
+  animation-delay: 240ms;
+}
+
+.about-values {
+  animation-delay: 300ms;
+}
+
+.about-invitation {
+  animation-delay: 360ms;
+}
+
 .story-heading h2,
 .values-intro h2 {
   font-size: clamp(34px, 4vw, 48px);
@@ -86,6 +134,14 @@
   min-height: 300px;
   padding: 32px;
   position: relative;
+}
+
+.pillar-card:first-child {
+  animation: about-rise 650ms 100ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.pillar-card:last-child {
+  animation: about-rise 650ms 200ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 .pillar-card.vision-card {
@@ -199,47 +255,75 @@
   margin-top: 21px;
 }
 
+.gallery-about .gallery-card img {
+  transition: transform 450ms ease;
+}
+
+.gallery-about .gallery-card:hover img {
+  transform: scale(1.035);
+}
+
 @media (max-width: 760px) {
   .about-hero {
-    padding: 58px 7% 62px;
+    padding: 52px 7% 56px;
   }
 
   .about-story {
     gap: 24px;
     grid-template-columns: 1fr;
-    padding-bottom: 60px;
-    padding-top: 60px;
-  }
-
-  .story-heading h2 br {
-    display: none;
+    padding: 54px 7%;
   }
 
   .about-pillars {
+    gap: 16px;
     grid-template-columns: 1fr;
-    padding-bottom: 60px;
+    padding: 0 7% 58px;
   }
 
   .pillar-card {
+    border-radius: 12px;
     min-height: auto;
-    padding: 27px;
+    padding: 26px 24px;
   }
 
   .about-values {
     gap: 28px;
     grid-template-columns: 1fr;
-    padding: 52px 7%;
+    padding: 48px 7%;
   }
 
   .gallery-about .gallery-grid {
     grid-template-columns: 1fr;
-    grid-template-rows: 240px 240px;
+    grid-template-rows: 220px 220px;
+  }
+
+  .about-invitation {
+    padding: 58px 7%;
   }
 }
 
 @media (max-width: 480px) {
+  .about-hero {
+    padding: 44px 6% 48px;
+  }
+
+  .about-hero h1 {
+    font-size: clamp(42px, 12vw, 54px);
+  }
+
   .about-hero-lead {
-    font-size: 19px;
+    font-size: 18px;
+    line-height: 1.55;
+  }
+
+  .about-story {
+    gap: 18px;
+    padding: 46px 6%;
+  }
+
+  .story-heading h2,
+  .values-intro h2 {
+    font-size: 34px;
   }
 
   .story-copy,
@@ -247,7 +331,46 @@
     font-size: 17px;
   }
 
+  .gallery-about .gallery-grid {
+    grid-template-rows: 200px 200px;
+  }
+
+  .about-pillars {
+    padding: 0 6% 48px;
+  }
+
+  .about-values {
+    padding: 42px 6%;
+  }
+
   .values-list {
     grid-template-columns: 1fr;
+  }
+
+  .values-list li {
+    padding-bottom: 14px;
+    padding-top: 14px;
+  }
+
+  .about-invitation {
+    padding: 48px 6%;
+  }
+
+  .about-invitation .primary-button {
+    min-height: 50px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-hero h1,
+  .about-hero-lead,
+  .about-story,
+  .gallery-about,
+  .about-pillars,
+  .about-values,
+  .about-invitation,
+  .pillar-card:first-child,
+  .pillar-card:last-child {
+    animation-delay: 0ms;
   }
 }

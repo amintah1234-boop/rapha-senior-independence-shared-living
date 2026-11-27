@@ -92,13 +92,19 @@
 }
 
 .blue-hero .eyebrow span,
-.assurance-icon,
-.heading-detail span,
+.heading-detail span {
+  background-color: var(--blue-mid);
+  color: var(--blue);
+}
+
+.assurance-icon {
+  color: var(--blue);
+}
+
 .faq-list summary::marker,
 .contact-card li::before,
 .detail-list li::before,
 .meal-offerings li::before {
-  background-color: var(--blue-mid);
   color: var(--blue);
 }
 

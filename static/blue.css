@@ -810,6 +810,19 @@ a {
   color: var(--navy);
 }
 
+.contact-card li a {
+  color: var(--navy);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.contact-card li a:hover,
+.contact-card li a:focus-visible {
+  color: #7a4c87;
+  text-decoration-thickness: 2px;
+}
+
 .contact-slogan {
   border-top: 1px solid #d2dfe3;
   grid-column: 1 / -1;

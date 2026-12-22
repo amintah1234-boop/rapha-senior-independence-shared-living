@@ -10,6 +10,11 @@ def home():
     return render_template("blue.html")
 
 
+@app.get("/health")
+def health():
+    return Response("OK", mimetype="text/plain")
+
+
 @app.get("/robots.txt")
 def robots():
     return Response(
